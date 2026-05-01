@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction Risk Analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <div class="wrapper">
+    <header>
+      <h1>Transaction Risk Analysis</h1>
+      <p class="subtitle">Automated fraud defense and regulatory oversight for banks and fintechs</p>
+    </header>
+
+    <!-- ─────────────── FORM PANEL ─────────────── -->
+    <div class="card" id="form-panel">
+      <h2>Analyze a Transaction</h2>
+
+      <div class="field">
+        <label for="tx-type">Transaction Type</label>
+        <div class="select-wrapper">
+          <select id="tx-type">
+            <option value="" selected disabled>Select type</option>
+            <option value="0">CASH_IN</option>
+            <option value="1">CASH_OUT</option>
+            <option value="2">DEBIT</option>
+            <option value="3">PAYMENT</option>
+            <option value="4">TRANSFER</option>
+            <option value="5">MOBILE_PAYMENT</option>
+            <option value="6">WIRE_TRANSFER</option>
+            <option value="7">REFUND</option>
+          </select>
+          <span class="chevron">&#8964;</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="amount">Amount ($)</label>
+        <input type="number" id="amount" placeholder="e.g. 1500.00" step="0.01" min="0">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="old-balance-orig">Sender Balance Before</label>
+          <input type="number" id="old-balance-orig" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="field">
+          <label for="new-balance-orig">Sender Balance After</label>
+          <input type="number" id="new-balance-orig" placeholder="0.00" step="0.01" min="0">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="old-balance-dest">Recipient Balance Before</label>
+          <input type="number" id="old-balance-dest" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="field">
+          <label for="new-balance-dest">Recipient Balance After</label>
+          <input type="number" id="new-balance-dest" placeholder="0.00" step="0.01" min="0">
+        </div>
+      </div>
+
+      <div id="error-msg" class="error-msg hidden"></div>
+
+      <button class="btn-primary" id="analyze-btn" onclick="analyze()">
+        <span id="btn-text">&#8594;&nbsp; Analyze Transaction</span>
+        <span id="btn-loader" class="loader hidden"></span>
+      </button>
+    </div>
+
+    <!-- ─────────────── RESULT PANEL ─────────────── -->
+    <div class="card hidden" id="result-panel">
+
+      <div class="result-header" id="result-header">
+        <div class="result-icon" id="result-icon">&#10003;</div>
+        <div>
+          <div class="result-title" id="result-title">Legitimate Transaction</div>
+          <div class="result-txid" id="result-txid">Transaction ID: TXN---------</div>
+        </div>
+      </div>
+
+      <div class="result-body">
+
+        <!-- Left: transaction details -->
+        <div class="details-card">
+          <div class="details-title">Transaction Details</div>
+          <div class="detail-row">
+            <span>Type</span>
+            <span class="detail-val" id="d-type">—</span>
+          </div>
+          <div class="detail-row">
+            <span>Amount</span>
+            <span class="detail-val" id="d-amount">—</span>
+          </div>
+          <div class="detail-row">
+            <span>Sender Balance Change</span>
+            <span class="detail-val" id="d-sender">—</span>
+          </div>
+          <div class="detail-row">
+            <span>Recipient Balance Change</span>
+            <span class="detail-val" id="d-recipient">—</span>
+          </div>
+        </div>
+
+        <!-- Right: metrics -->
+        <div class="metrics-col">
+          <div class="metric-card prob-card">
+            <div class="metric-label">Fraud Probability
+              <span class="info-icon" title="Raw probability output from the model">&#9432;</span>
+            </div>
+            <div class="prob-value" id="prob-value">—</div>
+            <div class="prob-bar-track">
+              <div class="prob-bar-fill" id="prob-bar"></div>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-card half">
+              <div class="metric-label">Risk Level</div>
+              <div class="metric-big" id="risk-level">—</div>
+            </div>
+            <div class="metric-card half">
+              <div class="metric-label">Decision Threshold</div>
+              <div class="metric-big" id="threshold-val">—</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="result-footer">
+        <button class="btn-report" id="report-btn">&#9873;&nbsp; Report</button>
+        <button class="btn-primary" onclick="reset()">&#8635;&nbsp; Analyze Another Transaction</button>
+      </div>
+
+    </div>
+  </div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
